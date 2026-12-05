@@ -1,0 +1,7 @@
+#!/bin/bash
+# Download a YouTube video into 1-content-in/videos (max 720p to save disk/RAM).
+# Usage: bin/fetch <youtube-url>
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
+yt-dlp --js-runtimes node -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 \
+  -o "$ROOT/1-content-in/videos/%(id)s.%(ext)s" "$@"

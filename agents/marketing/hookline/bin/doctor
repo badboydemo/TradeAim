@@ -1,0 +1,22 @@
+#!/bin/bash
+# Health check of every tool in the system. Usage: bin/doctor
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; export PATH="$HOME/.local/bin:$PATH"
+ok(){ printf "  ✓ %s\n" "$1"; }; bad(){ printf "  ✗ %s\n" "$1"; FAIL=1; }
+FAIL=0; echo "Hookline doctor"
+yt-dlp --version >/dev/null 2>&1 && ok "yt-dlp $(yt-dlp --version)" || bad "yt-dlp"
+ffmpeg -version >/dev/null 2>&1 && ok "ffmpeg $(ffmpeg -version | head -1 | cut -d' ' -f3)" || bad "ffmpeg"
+ffmpeg -hide_banner -filters 2>/dev/null | grep -q " subtitles " && ok "ffmpeg captions (libass)" || bad "ffmpeg libass"
+"$ROOT/tools/whisper-env/bin/python" -c "import faster_whisper" 2>/dev/null && ok "faster-whisper" || bad "faster-whisper"
+[ -d "$ROOT/tools/models" ] && ok "whisper models: $(ls "$ROOT/tools/models" | grep -c models--) cached" || bad "whisper model cache"
+(cd "$ROOT/tools/remotion" && npx --no-install remotion versions >/dev/null 2>&1) && ok "remotion" || bad "remotion"
+(cd "$ROOT/tools/hyperframes" && npx --no-install hyperframes --version >/dev/null 2>&1) && ok "hyperframes" || bad "hyperframes"
+gh auth status >/dev/null 2>&1 && ok "github login" || bad "github login"
+echo "  disk free: $(df -h / | tail -1 | awk '{print $4}')   RAM: $(sysctl -n hw.memsize | awk '{print $1/1073741824}') GB"
+if [ "$1" = "--full" ]; then
+  echo "selftest (Dutch sample, ~1 min)"; T=$(mktemp -d)
+  HOOKLINE_TRANSCRIPTS=$T "$ROOT/tools/whisper-env/bin/python" "$ROOT/tools/transcribe.py" "$ROOT/tests/fixtures/test-nl.mp4" base nl >/dev/null 2>&1 && ok "transcribe" || bad "transcribe"
+  "$ROOT/tools/whisper-env/bin/python" "$ROOT/tools/hookline.py" pick "$T/test-nl.json" --n 1 --min 8 --max 14 --out "$T/c.json" >/dev/null && ok "pick" || bad "pick"
+  "$ROOT/tools/whisper-env/bin/python" "$ROOT/tools/hookline.py" cut "$ROOT/tests/fixtures/test-nl.mp4" "$T/test-nl.json" "$T/c.json" --outdir "$T/o" >/dev/null 2>&1 && ok "cut + captions (1080x1920)" || bad "cut"
+  rm -rf "$T"
+fi
+[ $FAIL = 0 ] && echo "ALL HEALTHY" || echo "PROBLEMS FOUND"; exit $FAIL

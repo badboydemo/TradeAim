@@ -1,0 +1,36 @@
+#!/bin/bash
+# One command, whole pipeline: download -> transcribe -> pick -> cut+caption -> 2-drafts/
+# Usage: bin/clip <youtube-url | video file> [--n 5] [--min 20] [--max 35] [--lang nl]
+#                 [--model base] [--layout fit|crop] [--cta "Volg ons"] [--pick auto|manual]
+# --pick manual stops after transcribing so Claude can write 2-drafts/<id>/clips.json by hand
+#   (better hooks, follows PLAYBOOK.md). Then run: bin/cut <id>
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
+PY="$ROOT/tools/whisper-env/bin/python"
+SRC="$1"; shift || { echo "usage: bin/clip <url|file> [options]"; exit 1; }
+N=5; MIN=20; MAX=35; LANGUAGE=nl; MODEL=base; LAYOUT=fit; CTA=""; PICK=auto
+while [ $# -gt 0 ]; do case "$1" in
+  --n) N=$2; shift 2;; --min) MIN=$2; shift 2;; --max) MAX=$2; shift 2;;
+  --lang) LANGUAGE=$2; shift 2;; --model) MODEL=$2; shift 2;; --layout) LAYOUT=$2; shift 2;;
+  --cta) CTA=$2; shift 2;; --pick) PICK=$2; shift 2;; *) echo "unknown option $1"; exit 1;; esac; done
+
+if [[ "$SRC" == http* ]]; then
+  echo "[1/4] download"; "$ROOT/bin/fetch" "$SRC"
+  ID=$(yt-dlp --js-runtimes node --get-id "$SRC" | head -1); VIDEO="$ROOT/1-content-in/videos/$ID.mp4"
+else VIDEO="$(cd "$(dirname "$SRC")" && pwd)/$(basename "$SRC")"; ID="$(basename "${SRC%.*}")"; fi
+[ -f "$VIDEO" ] || { echo "video not found: $VIDEO"; exit 1; }
+
+echo "[2/4] transcribe ($MODEL, $LANGUAGE)"
+"$ROOT/bin/transcribe" "$VIDEO" "$MODEL" "$LANGUAGE"
+TR="$ROOT/1-content-in/transcripts/$ID.json"; D="$ROOT/2-drafts/$ID"; mkdir -p "$D"
+
+if [ "$PICK" = manual ]; then
+  echo "[3/4] manual pick: write $D/clips.json (start,end,hook,title) then run: bin/cut $ID"; exit 0
+fi
+echo "[3/4] pick $N clips ($MIN-${MAX}s)"
+"$PY" "$ROOT/tools/hookline.py" pick "$TR" --n "$N" --min "$MIN" --max "$MAX" --out "$D/clips.json"
+echo "[4/4] cut + captions"
+ARGS=(--outdir "$D" --layout "$LAYOUT"); [ -n "$CTA" ] && ARGS+=(--cta "$CTA")
+"$PY" "$ROOT/tools/hookline.py" cut "$VIDEO" "$TR" "$D/clips.json" "${ARGS[@]}"
+echo "DONE -> $D  (review, then: bin/approve $ID <clip number>)"

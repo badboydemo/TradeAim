@@ -1,0 +1,10 @@
+#!/bin/bash
+# Start the clipping system so you can use it from the Claude phone app (Remote Control).
+# Run this in Terminal on the Mac, leave the window open, then open the Claude app -> Code.
+# caffeinate keeps the Mac awake while the session runs.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
+cd "$ROOT" || exit 1
+"$ROOT/bin/doctor" | tail -1
+echo "Starting Remote Control session 'hookline'. Open the Claude app on your phone -> Code -> hookline."
+exec caffeinate -i claude remote-control --name hookline

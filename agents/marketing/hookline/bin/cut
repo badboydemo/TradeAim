@@ -1,0 +1,6 @@
+#!/bin/bash
+# Re-cut clips from a hand-edited 2-drafts/<id>/clips.json. Usage: bin/cut <id> [--layout fit|crop] [--cta "Volg ons"]
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; export PATH="$HOME/.local/bin:$PATH"
+ID="$1"; shift
+exec "$ROOT/tools/whisper-env/bin/python" "$ROOT/tools/hookline.py" cut "$ROOT/1-content-in/videos/$ID.mp4" \
+  "$ROOT/1-content-in/transcripts/$ID.json" "$ROOT/2-drafts/$ID/clips.json" --outdir "$ROOT/2-drafts/$ID" "$@"

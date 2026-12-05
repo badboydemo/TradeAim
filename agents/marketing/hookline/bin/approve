@@ -1,0 +1,9 @@
+#!/bin/bash
+# Move an approved draft clip into 3-content-out/ready-to-post as YYYY-MM-DD_<id>_<clip>.mp4
+# Usage: bin/approve <id> <clip number>      (the ONLY way anything enters 3-content-out)
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ID="$1"; NUM=$(printf "%02d" "$2")
+F=$(ls "$ROOT/2-drafts/$ID/clip-${NUM}_"*.mp4 2>/dev/null | head -1)
+[ -f "$F" ] || { echo "no draft clip $NUM in 2-drafts/$ID"; exit 1; }
+OUT="$ROOT/3-content-out/ready-to-post/$(date +%F)_${ID}_$(basename "$F" | sed 's/^clip-//')"
+cp "$F" "$OUT" && echo "approved -> $OUT"

@@ -1,0 +1,12 @@
+agents/marketing/hookline/tools/whisper-env/
+agents/marketing/hookline/tools/models/
+agents/marketing/hookline/tools/ffmpeg/
+agents/marketing/hookline/tools/remotion/
+agents/marketing/hookline/tools/hyperframes/
+agents/marketing/hookline/tools/.npm-cache/
+agents/marketing/hookline/1-content-in/*
+agents/marketing/hookline/2-drafts/*
+agents/marketing/hookline/3-content-out/*
+!agents/marketing/hookline/*/.gitkeep
+.env
+.DS_Store

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Transcribe a file with word timestamps. Usage: bin/transcribe <file> [model=base] [lang=nl]
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
+"$ROOT/tools/whisper-env/bin/python" "$ROOT/tools/transcribe.py" "$@" 2>&1 | grep -v -E "HF_TOKEN|MPS backend"
