@@ -1,0 +1,105 @@
+{
+  "voice": "Xander (macOS, free, PLACEHOLDER voice)",
+  "rate": 170,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Prijs breekt boven het hoogste punt van gisteren. Veel traders *kopen* meteen."
+    },
+    {
+      "id": "val",
+      "text": "Maar soms is dat een *val*. Dit heet een *sweep*."
+    },
+    {
+      "id": "levels",
+      "text": "Eerst drie niveaus. *PDH*, het hoogste punt van gisteren. *PDL*, het laagste punt van gisteren. En *EQ*, precies het midden ertussen."
+    },
+    {
+      "id": "sweep",
+      "text": "Een *sweep* is een prik. De prijs schiet even voorbij het niveau, pakt de *stops* die daar staan, en komt direct terug."
+    },
+    {
+      "id": "wick",
+      "text": "De kaars krijgt een lange *lont*, maar sluit weer binnen de range."
+    },
+    {
+      "id": "s1",
+      "text": "*Stap één*: teken PDH, PDL en EQ."
+    },
+    {
+      "id": "s2",
+      "text": "*Stap twee*: wacht op een sweep van één van de twee."
+    },
+    {
+      "id": "s3",
+      "text": "*Stap drie*: wacht tot een kaars met zijn body terug binnen de range sluit. Dat is je *bevestiging*."
+    },
+    {
+      "id": "s4",
+      "text": "*Stap vier*: stap in, met je stop net voorbij de lont."
+    },
+    {
+      "id": "tp",
+      "text": "*Target één* is EQ. *Target twee* is het andere niveau van gisteren."
+    },
+    {
+      "id": "run",
+      "text": "Na een sweep van PDH: short richting *EQ*, en daarna *PDL*. Bij een sweep van PDL draai je het om."
+    },
+    {
+      "id": "note",
+      "text": "Dit is een voorbeeld om van te leren. *Geen* belofte dat het werkt."
+    },
+    {
+      "id": "ask",
+      "text": "Maar hier is een *vraag*. De prijs sweept PDH en sluit terug in de range. Waar zet je je stop? *Optie A*: net boven de lont. *Optie B*: onder EQ. Je hebt drie seconden.",
+      "gap_after": 3.0
+    },
+    {
+      "id": "cta",
+      "text": "*Reageer* met je antwoord en bewaar deze les."
+    }
+  ],
+  "tts_replace": [
+    [
+      "PDH",
+      "pee dee haa"
+    ],
+    [
+      "PDL",
+      "pee dee el"
+    ],
+    [
+      "EQ",
+      "ee kjoe"
+    ],
+    [
+      "sweept",
+      "swiept"
+    ],
+    [
+      "sweep",
+      "swiep"
+    ],
+    [
+      "range",
+      "reindzj"
+    ],
+    [
+      "body",
+      "bodie"
+    ],
+    [
+      "Target",
+      "Taarget"
+    ],
+    [
+      "short",
+      "sjort"
+    ]
+  ],
+  "gap_sentence": 0.22,
+  "gap_segment": 0.45,
+  "lead_in": 0.0,
+  "tail": 1.6
+}

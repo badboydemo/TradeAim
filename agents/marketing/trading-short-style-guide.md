@@ -48,7 +48,7 @@ The two voiced examples share one idea: **one calm, light, uncluttered frame; th
 | Brand | big pale watermark behind the chart (bull + name, ~15% opacity) | pale watermark in the chart card **plus** logo at y 93% | **Watermark in chart + small logo at the bottom. No logo yet: use the plain text "trade-aim" as a placeholder wordmark until a logo exists.** |
 | Empty space | about 25% empty at the bottom (A), 30% empty at the top (B) | | Keep the empty band: it is where the phone UI (caption, buttons) covers the video |
 
-Safe zone: Instagram, TikTok, YouTube Shorts and Facebook Reels all put their caption, account name and buttons over the bottom 20% to 25% and the right edge, and the top 10% to 12%. Keep every important element inside **x 5% to 85% and y 12% to 78%**. Both examples keep the chart out of the bottom 25%. Check each finished video once on a phone in at least TikTok and Instagram before posting. (Exact per-platform margins are an estimate, not measured.)
+Safe zone: Instagram, TikTok, YouTube Shorts and Facebook Reels all put their caption, account name and buttons over the bottom 20% to 25% and the right edge, and the top 10% to 12%. Keep every important element inside **x 120 to 888 px and y 288 to 1248 px (of 1080x1920), and no further right than x 780 below y 840** (TikTok's button rail). This is what the HyperFrames check enforces for all four platforms; the examples' own captions (y 86%) are lower than this and would be covered. Both examples keep the chart out of the bottom 25%. Check each finished video once on a phone in at least TikTok and Instagram before posting. (Exact per-platform margins are an estimate, not measured.)
 
 ### 2.2 Colours
 - Candles A: bright red and mint green, flat fill, no outline. Candles B: dark teal-green and black, flat. **Ours: flat green and red (or green and black), no gradients, no glow.**
@@ -215,6 +215,17 @@ Before the first real video we make 2 or 3 still screenshots of the same chart i
 ### 11.6 Recommended follow-up for the owner to approve
 - Add the HyperFrames skills (`hyperframes`, `hyperframes-registry`, `short-form-edit`, `media-use`, `gsap`) to the `skills:` list of the marketing agent in `.claude/agents/marketing.md`, so the agent can use them. I did not change that file.
 - Put the render wrapper (`safe-render`) and its 8 GB rule where the marketing agent can use it. The wrapper is in the YouTube repo for now.
+
+
+### 11.7 First sample video and what it taught us (2026-12-08)
+Sample: `content/drafts/pdh-pdl-sweep/` (75 s, Dutch, `renders/pdh-pdl-sweep_draft.mp4`). Built with HyperFrames, a free macOS voice as placeholder, captions in the word-burst style below the chart. Rules learned, now part of this guide:
+- **Safe zone:** labels and captions must stay left of x 780 below y 840. Chart labels go on the left of the rail, captions are 660 px wide, content is centred near x 450.
+- **Contrast:** accent colour must reach 3:1 on the light background. Use **#CF6200** (not a light orange).
+- **Reading time:** a one-word element (like a countdown number) must stay on screen at least 0.4 s; ours holds 1 s each.
+- **The "three seconds" pause is real:** the voice stops for 3 s after "je hebt drie seconden" while 3, 2, 1 counts down, then the ask follows.
+- **Words stay English inside Dutch:** PDH, PDL, EQ, sweep, range, body, target are spoken phonetically by the placeholder voice and written in English on screen.
+- **Captions must have spaces:** use a gap between caption words, never rely on whitespace in a flex box.
+- **No claim of results:** the video says it is an example to learn from. Our own tests (`knowledge/tested-claims.md`) show no edge for sweep reversals, and the PDH/PDL to EQ plan is untested. Do not describe it as a strategy that works until the trading agent has backtested it.
 
 ## 12. Still open (decide later, none blocks the first video)
 | # | Question | When |

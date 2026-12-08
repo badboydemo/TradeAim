@@ -1,0 +1,248 @@
+{
+ "duration": 75.038,
+ "segments": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 4.038,
+   "sentences": [
+    {
+     "text": "Prijs breekt boven het hoogste punt van gisteren.",
+     "start": 0.0,
+     "end": 2.363
+    },
+    {
+     "text": "Veel traders *kopen* meteen.",
+     "start": 2.583,
+     "end": 4.038
+    }
+   ]
+  },
+  {
+   "id": "val",
+   "start": 4.488,
+   "end": 6.565,
+   "sentences": [
+    {
+     "text": "Maar soms is dat een *val*.",
+     "start": 4.488,
+     "end": 5.66
+    },
+    {
+     "text": "Dit heet een *sweep*.",
+     "start": 5.88,
+     "end": 6.565
+    }
+   ]
+  },
+  {
+   "id": "levels",
+   "start": 7.015,
+   "end": 15.446,
+   "sentences": [
+    {
+     "text": "Eerst drie niveaus.",
+     "start": 7.015,
+     "end": 7.889
+    },
+    {
+     "text": "*PDH*, het hoogste punt van gisteren.",
+     "start": 8.109,
+     "end": 10.382
+    },
+    {
+     "text": "*PDL*, het laagste punt van gisteren.",
+     "start": 10.602,
+     "end": 12.84
+    },
+    {
+     "text": "En *EQ*, precies het midden ertussen.",
+     "start": 13.06,
+     "end": 15.446
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "start": 15.896,
+   "end": 21.755,
+   "sentences": [
+    {
+     "text": "Een *sweep* is een prik.",
+     "start": 15.896,
+     "end": 16.883
+    },
+    {
+     "text": "De prijs schiet even voorbij het niveau, pakt de *stops* die daar staan, en komt direct terug.",
+     "start": 17.103,
+     "end": 21.755
+    }
+   ]
+  },
+  {
+   "id": "wick",
+   "start": 22.205,
+   "end": 25.493,
+   "sentences": [
+    {
+     "text": "De kaars krijgt een lange *lont*, maar sluit weer binnen de range.",
+     "start": 22.205,
+     "end": 25.493
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "start": 25.943,
+   "end": 29.382,
+   "sentences": [
+    {
+     "text": "*Stap één*: teken PDH, PDL en EQ.",
+     "start": 25.943,
+     "end": 29.382
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 29.832,
+   "end": 32.598,
+   "sentences": [
+    {
+     "text": "*Stap twee*: wacht op een sweep van één van de twee.",
+     "start": 29.832,
+     "end": 32.598
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 33.048,
+   "end": 38.08,
+   "sentences": [
+    {
+     "text": "*Stap drie*: wacht tot een kaars met zijn body terug binnen de range sluit.",
+     "start": 33.048,
+     "end": 36.836
+    },
+    {
+     "text": "Dat is je *bevestiging*.",
+     "start": 37.056,
+     "end": 38.08
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start": 38.53,
+   "end": 41.635,
+   "sentences": [
+    {
+     "text": "*Stap vier*: stap in, met je stop net voorbij de lont.",
+     "start": 38.53,
+     "end": 41.635
+    }
+   ]
+  },
+  {
+   "id": "tp",
+   "start": 42.085,
+   "end": 46.027,
+   "sentences": [
+    {
+     "text": "*Target één* is EQ.",
+     "start": 42.085,
+     "end": 43.535
+    },
+    {
+     "text": "*Target twee* is het andere niveau van gisteren.",
+     "start": 43.755,
+     "end": 46.027
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "start": 46.477,
+   "end": 53.13,
+   "sentences": [
+    {
+     "text": "Na een sweep van PDH: short richting *EQ*, en daarna *PDL*.",
+     "start": 46.477,
+     "end": 50.85
+    },
+    {
+     "text": "Bij een sweep van PDL draai je het om.",
+     "start": 51.07,
+     "end": 53.13
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "start": 53.58,
+   "end": 56.738,
+   "sentences": [
+    {
+     "text": "Dit is een voorbeeld om van te leren.",
+     "start": 53.58,
+     "end": 55.253
+    },
+    {
+     "text": "*Geen* belofte dat het werkt.",
+     "start": 55.473,
+     "end": 56.738
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "start": 57.188,
+   "end": 67.684,
+   "sentences": [
+    {
+     "text": "Maar hier is een *vraag*.",
+     "start": 57.188,
+     "end": 58.12
+    },
+    {
+     "text": "De prijs sweept PDH en sluit terug in de range.",
+     "start": 58.34,
+     "end": 61.297
+    },
+    {
+     "text": "Waar zet je je stop?",
+     "start": 61.517,
+     "end": 62.427
+    },
+    {
+     "text": "*Optie A*: net boven de lont.",
+     "start": 62.647,
+     "end": 64.399
+    },
+    {
+     "text": "*Optie B*: onder EQ.",
+     "start": 64.619,
+     "end": 66.391
+    },
+    {
+     "text": "Je hebt drie seconden.",
+     "start": 66.611,
+     "end": 67.684
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "start": 70.684,
+   "end": 72.988,
+   "sentences": [
+    {
+     "text": "*Reageer* met je antwoord en bewaar deze les.",
+     "start": 70.684,
+     "end": 72.988
+    }
+   ]
+  }
+ ]
+}
