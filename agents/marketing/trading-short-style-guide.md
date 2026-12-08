@@ -225,7 +225,7 @@ Sample: `content/drafts/pdh-pdl-sweep/` (75 s, Dutch, `renders/pdh-pdl-sweep_dra
 - **The "three seconds" pause is real:** the voice stops for 3 s after "je hebt drie seconden" while 3, 2, 1 counts down, then the ask follows.
 - **Words stay English inside Dutch:** PDH, PDL, EQ, sweep, range, body, target are spoken phonetically by the placeholder voice and written in English on screen.
 - **Captions must have spaces:** use a gap between caption words, never rely on whitespace in a flex box.
-- **No claim of results:** the video says it is an example to learn from. Our own tests (`knowledge/tested-claims.md`) show no edge for sweep reversals, and the PDH/PDL to EQ plan is untested. Do not describe it as a strategy that works until the trading agent has backtested it.
+- **No claim of results:** the video says it is an example to learn from. These videos teach concepts. They are not TradeAim's own trading strategy (that is separate and comes later, from the trading agent), and the examples are not tested. The owner's earlier tests found no edge for sweep reversals. Never say or imply a concept makes money.
 
 ## 12. Still open (decide later, none blocks the first video)
 | # | Question | When |
